@@ -1,0 +1,16 @@
+# captures are personal / can be large — keep them out of git
+*.log
+btsnoop*
+bugreport*.zip
+*.pcap
+*.pcapng
+captures/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# os
+.DS_Store

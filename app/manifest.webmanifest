@@ -1,0 +1,18 @@
+{
+  "name": "Omega Profiles",
+  "short_name": "Omega",
+  "description": "Store unlimited SCUF Omega controller layouts and send them to the Blue / Red / Green slots.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0f1a",
+  "theme_color": "#0b0f1a",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%234f83ff'/%3E%3Ctext x='96' y='132' font-size='120' text-anchor='middle' font-family='sans-serif' fill='white'%3E%CE%A9%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

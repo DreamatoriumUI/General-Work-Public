@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0b0f1a" />
+<title>Omega Profiles</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <h1>Omega&nbsp;Profiles</h1>
+  <div class="topbar-actions">
+    <button id="btn-export" class="ghost" title="Back up your whole library to a file">Export</button>
+    <button id="btn-import" class="ghost" title="Load a library file">Import</button>
+    <input id="file-import" type="file" accept="application/json" hidden />
+  </div>
+</header>
+
+<div id="mock-banner" class="banner" hidden>
+  <strong>Bluetooth sending isn't wired up yet.</strong>
+  The library below works fully — build and keep all your layouts here now.
+  “Send” runs a <em>simulation</em> until the controller’s format is decoded
+  (see <code>tools/capture</code>). Then it sends for real with no other changes.
+</div>
+
+<main>
+  <section class="toolbar">
+    <input id="search" type="search" placeholder="Search game or profile…" autocomplete="off" />
+    <button id="btn-new" class="primary">+ New profile</button>
+  </section>
+
+  <section id="list" class="cards" aria-live="polite"></section>
+  <p id="empty" class="empty" hidden>No profiles yet. Tap <strong>+ New profile</strong> to make your first one.</p>
+</main>
+
+<!-- Editor dialog -->
+<dialog id="editor">
+  <form method="dialog" id="editor-form">
+    <div class="editor-head">
+      <h2 id="editor-title">New profile</h2>
+      <button type="button" id="editor-close" class="ghost" aria-label="Close">✕</button>
+    </div>
+
+    <label class="fld">
+      <span>Game</span>
+      <input id="f-game" list="games" placeholder="e.g. Elden Ring" required />
+      <datalist id="games"></datalist>
+    </label>
+
+    <label class="fld">
+      <span>Profile name</span>
+      <input id="f-name" placeholder="e.g. No-jump-button setup" required />
+    </label>
+
+    <div id="map-grid" class="map-grid"></div>
+
+    <label class="fld">
+      <span>Notes (optional)</span>
+      <textarea id="f-notes" rows="2" placeholder="Anything to remember about this layout"></textarea>
+    </label>
+
+    <div class="editor-foot">
+      <button type="button" id="btn-delete" class="danger" hidden>Delete</button>
+      <span class="spacer"></span>
+      <button type="button" id="btn-cancel" class="ghost">Cancel</button>
+      <button type="button" id="btn-save" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Send dialog -->
+<dialog id="sender">
+  <div class="send-head">
+    <h2>Send “<span id="send-name"></span>”</h2>
+    <button type="button" id="send-close" class="ghost" aria-label="Close">✕</button>
+  </div>
+  <p class="send-sub">Pick which on-controller slot to overwrite:</p>
+  <div id="slot-row" class="slot-row"></div>
+  <pre id="send-log" class="send-log" aria-live="polite"></pre>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
